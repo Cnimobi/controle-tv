@@ -20,7 +20,7 @@ const call = (name: string, a = {}) => rpc("tools/call", { name, arguments: a })
 assert.equal((await post("mcp/errada", {})).status, 404);
 assert.equal((await post("poll", {}, "x")).status, 401);
 assert.equal((await rpc("initialize", { protocolVersion: "2025-06-18" })).protocolVersion, "2025-06-18");
-assert.equal((await rpc("tools/list")).tools.length, 11);
+assert.equal((await rpc("tools/list")).tools.length, 12);
 assert.equal((await call("tv_abrir_app", { nome: "Netflix" })).isError, true);
 assert.equal((await (await post("poll", {})).json()).paired, false);
 const { code } = await (await post("register", {})).json();

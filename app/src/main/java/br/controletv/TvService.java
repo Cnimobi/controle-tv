@@ -135,6 +135,7 @@ public class TvService extends AccessibilityService {
             case "click": return click(a.getString("texto"));
             case "volume": return volume(a);
             case "media": return media(a.getString("acao"));
+            case "power": return power();
             default: return fail("Comando desconhecido: " + action);
         }
     }
@@ -325,6 +326,23 @@ public class TvService extends AccessibilityService {
             default: return fail("Ação de volume desconhecida.");
         }
         return ok("Volume em " + (am.getStreamVolume(st) * 100 / max) + "%.");
+    }
+    /** Abre o menu de energia e escolhe desligar; se nao houver, tenta bloquear a tela. */
+    private JSONObject power() throws Exception {
+        if (performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)) {
+            Thread.sleep(1500);
+            for (String w : new String[]{"desligar", "poweroff", "standby", "espera", "telaapagada", "screenoff"}) {
+                for (AccessibilityNodeInfo n : nodes()) {
+                    String l = label(n);
+                    if (n.isVisibleToUser() && norm(l).contains(w) && !norm(l).contains("reinic") && clickNode(n))
+                        return ok("Escolhi \"" + l + "\" no menu de energia.");
+                }
+            }
+            performGlobalAction(GLOBAL_ACTION_BACK);
+        }
+        if (Build.VERSION.SDK_INT >= 28 && performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN))
+            return ok("Pedi para apagar a tela. Confira se a TV entrou em espera.");
+        return fail("Esta TV não deixou o app desligar a tela.");
     }
     private JSONObject media(String action) throws Exception {
         int k;

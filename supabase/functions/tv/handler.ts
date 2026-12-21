@@ -31,11 +31,12 @@ export const TOOLS = [
   tool("tv_digitar", "Digita no campo de texto aberto na TV e, por padrão, confirma. Nunca use para senhas.", { texto: str("Texto"), enviar: { type: "boolean", default: true } }, ["texto"]),
   tool("tv_clicar", "Clica no item da tela que tem esse texto. Não confirme compras sem o usuário autorizar.", { texto: str("Texto do item") }, ["texto"]),
   tool("tv_volume", "Muda o volume. Para definir, informe nivel de 0 a 100.", { acao: en(["aumentar", "diminuir", "mudo", "som", "definir"]), nivel: { type: "integer", minimum: 0, maximum: 100 } }, ["acao"]),
+  tool("tv_desligar", "Desliga a tela da TV (modo de espera). Para ligar de novo, use o controle.", {}, []),
   tool("tv_midia", "Controla o que está tocando.", { acao: en(["tocar", "pausar", "proximo", "anterior", "avancar", "retroceder"]) }, ["acao"]),
 ];
 const ACTIONS: Record<string, string> = {
   tv_listar_apps: "apps", tv_abrir_app: "open", tv_pesquisar: "search", tv_ver_tela: "screen", tv_teclas: "keys",
-  tv_digitar: "type", tv_clicar: "click", tv_volume: "volume", tv_midia: "media",
+  tv_digitar: "type", tv_clicar: "click", tv_volume: "volume", tv_midia: "media", tv_desligar: "power",
 };
 
 const json = (body: unknown, status = 200) =>
